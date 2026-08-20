@@ -1,0 +1,511 @@
+# Experiment 4 — Linking Activities Using Intents
+
+## Student Information
+
+| Field      | Details                 |
+| ---------- | ----------------------- |
+| Name       | **Maheep Singh Saluja** |
+| USN        | **25MCAR0105**            |
+| Experiment | **4**                   |
+| Technology | Android Development     |
+| Language   | Kotlin                  |
+| UI         | XML                     |
+| IDE        | Android Studio          |
+
+> Replace `YOUR_USN` with your actual USN before submitting the repository.
+
+---
+
+# 1. Aim
+
+To develop an Android application that demonstrates **linking multiple Activities using Explicit Intents**, transferring data between Activities, displaying Android Notifications, and opening another Activity when the notification is clicked using a `PendingIntent`.
+
+---
+
+# 2. Experiment Overview
+
+This application demonstrates the following Android concepts:
+
+* Activities
+* Explicit Intents
+* Intent Extras
+* Activity-to-Activity communication
+* Android Notifications
+* Notification Channels
+* Notification Permission
+* `PendingIntent`
+* Notification click handling
+* Basic input validation
+* Navigation between Activities
+
+The application uses a student-information scenario where the user enters their **Name and USN**.
+
+---
+
+# 3. Scenario
+
+The application starts with a student information form.
+
+The user enters:
+
+```text
+Name
+USN
+```
+
+and clicks:
+
+**Open Second Activity**
+
+The application then:
+
+1. Opens `SecondActivity`.
+2. Transfers the student's Name and USN using an Explicit Intent.
+3. Displays the received information.
+4. Creates and displays a notification:
+
+```text
+Hello Maheep 👋
+Welcome back!
+```
+
+5. When the user clicks the notification, `WelcomeActivity` opens.
+6. `WelcomeActivity` displays an aesthetic welcome screen containing the student's Name and USN.
+
+---
+
+# 4. Application Flow
+
+```text
+                    MainActivity
+                         │
+                         │
+                  Enter Name + USN
+                         │
+                         ↓
+                Click Open Button
+                         │
+                         │
+                    Explicit
+                     Intent
+                         │
+                         ↓
+                  SecondActivity
+                         │
+                         ├───────────────┐
+                         │               │
+                         │               ↓
+                         │         Notification
+                         │               │
+                         │       "Hello Maheep 👋"
+                         │       "Welcome back!"
+                         │               │
+                         │               ↓
+                         │         User clicks
+                         │        notification
+                         │               │
+                         │               ↓
+                         │         PendingIntent
+                         │               │
+                         │               ↓
+                         │        WelcomeActivity
+                         │
+                         ↓
+                   Student Details
+```
+
+---
+
+# 5. Activities Used
+
+## MainActivity
+
+The first screen of the application.
+
+It contains:
+
+* Name input field
+* USN input field
+* Open Second Activity button
+
+It is responsible for:
+
+* Accepting user input
+* Validating the input
+* Creating an Explicit Intent
+* Passing Name and USN to `SecondActivity`
+
+---
+
+## SecondActivity
+
+The second screen receives the student's information.
+
+It displays:
+
+```text
+Welcome!
+
+Name: Student Name
+USN: Student USN
+
+[ Go Back ]
+```
+
+It also triggers the welcome notification.
+
+---
+
+## WelcomeActivity
+
+This Activity is opened when the user clicks the notification.
+
+It provides a more aesthetic and user-friendly welcome screen:
+
+```text
+✦
+
+Welcome Back!
+
+It's great to see you again.
+
+┌─────────────────────────┐
+│                         │
+│   Hello, Maheep 👋      │
+│                         │
+│   USN: 25MCAR0105         │
+│                         │
+└─────────────────────────┘
+
+[ Continue ]
+```
+
+---
+
+# 6. Concept / Technology
+
+## 6.1 Activity
+
+An Activity represents a single screen of an Android application.
+
+This project contains three Activities:
+
+```text
+MainActivity
+SecondActivity
+WelcomeActivity
+```
+
+---
+
+## 6.2 Explicit Intent
+
+An Explicit Intent specifies the exact Activity that should be opened.
+
+Example:
+
+```kotlin
+val intent = Intent(
+    this,
+    SecondActivity::class.java
+)
+```
+
+The application uses an Explicit Intent to navigate from `MainActivity` to `SecondActivity`.
+
+---
+
+# 7. Passing Data Using Intent Extras
+
+The student's Name and USN are passed using Intent Extras:
+
+```kotlin
+intent.putExtra(
+    "USER_NAME",
+    name
+)
+
+intent.putExtra(
+    "USER_USN",
+    usn
+)
+```
+
+The receiving Activity retrieves the values using:
+
+```kotlin
+val name = intent.getStringExtra(
+    "USER_NAME"
+)
+
+val usn = intent.getStringExtra(
+    "USER_USN"
+)
+```
+
+The same data is later passed to `WelcomeActivity` through the notification's Intent.
+
+---
+
+# 8. Android Notification
+
+After `SecondActivity` is opened, the application creates a notification.
+
+Example notification:
+
+```text
+Hello Maheep 👋
+
+Welcome back!
+
+Tap to continue.
+```
+
+The notification uses:
+
+* `NotificationChannel`
+* `NotificationCompat.Builder`
+* `NotificationManagerCompat`
+
+---
+
+# 9. Notification Channel
+
+Android requires notifications to be associated with a notification channel on Android 8.0 and above.
+
+The application creates a channel:
+
+```kotlin
+val channel = NotificationChannel(
+    CHANNEL_ID,
+    "Welcome Notifications",
+    NotificationManager.IMPORTANCE_HIGH
+)
+```
+
+The channel is registered using:
+
+```kotlin
+notificationManager.createNotificationChannel(
+    channel
+)
+```
+
+---
+
+# 10. Notification Permission
+
+Android 13 and above requires applications to request notification permission.
+
+The application declares:
+
+```xml
+<uses-permission
+    android:name="android.permission.POST_NOTIFICATIONS"/>
+```
+
+The application then requests permission at runtime:
+
+```kotlin
+ActivityCompat.requestPermissions(
+    this,
+    arrayOf(
+        Manifest.permission.POST_NOTIFICATIONS
+    ),
+    101
+)
+```
+
+The notification is displayed only when notification permission has been granted.
+
+---
+
+# 11. PendingIntent
+
+A `PendingIntent` is used so that clicking the notification can launch `WelcomeActivity`.
+
+The application creates the Intent:
+
+```kotlin
+val intent = Intent(
+    context,
+    WelcomeActivity::class.java
+)
+```
+
+The student's information is attached:
+
+```kotlin
+intent.putExtra(
+    "USER_NAME",
+    name
+)
+
+intent.putExtra(
+    "USER_USN",
+    usn
+)
+```
+
+Then a `PendingIntent` is created:
+
+```kotlin
+val pendingIntent = PendingIntent.getActivity(
+    context,
+    0,
+    intent,
+    PendingIntent.FLAG_UPDATE_CURRENT or
+            PendingIntent.FLAG_IMMUTABLE
+)
+```
+
+The PendingIntent is attached to the notification:
+
+```kotlin
+.setContentIntent(pendingIntent)
+```
+
+Therefore:
+
+```text
+Notification
+     ↓
+User taps notification
+     ↓
+PendingIntent
+     ↓
+WelcomeActivity
+```
+
+---
+
+# 12. Notification Configuration
+
+The notification is created using:
+
+```kotlin
+val notification =
+    NotificationCompat.Builder(
+        context,
+        CHANNEL_ID
+    )
+        .setSmallIcon(
+            android.R.drawable.ic_dialog_info
+        )
+        .setContentTitle(
+            "Hello $name 👋"
+        )
+        .setContentText(
+            "Welcome back!"
+        )
+        .setPriority(
+            NotificationCompat.PRIORITY_HIGH
+        )
+        .setAutoCancel(true)
+        .setContentIntent(pendingIntent)
+        .build()
+```
+
+`setAutoCancel(true)` ensures that the notification is removed from the notification shade after the user taps it.
+
+---
+
+# 13. Input Validation
+
+The application verifies that both Name and USN have been entered.
+
+```kotlin
+if (name.isEmpty() || usn.isEmpty()) {
+
+    Toast.makeText(
+        this,
+        "Please enter both Name and USN",
+        Toast.LENGTH_SHORT
+    ).show()
+
+}
+```
+
+If either field is empty, `SecondActivity` is not opened.
+
+---
+
+# 14. Project Structure
+
+```text
+Android-Experiment-4-Intents/
+│
+├── app/
+│   │
+│   ├── build.gradle.kts
+│   │
+│   └── src/
+│       │
+│       └── main/
+│           │
+│           ├── AndroidManifest.xml
+│           │
+│           ├── java/
+│           │   └── com/
+│           │       └── example/
+│           │           └── intentdemo/
+│           │               │
+│           │               ├── MainActivity.kt
+│           │               ├── SecondActivity.kt
+│           │               ├── WelcomeActivity.kt
+│           │               └── NotificationHelper.kt
+│           │
+│           └── res/
+│               │
+│               ├── drawable/
+│               │
+│               ├── layout/
+│               │   ├── activity_main.xml
+│               │   ├── activity_second.xml
+│               │   └── activity_welcome.xml
+│               │
+│               ├── mipmap/
+│               │
+│               ├── values/
+│               │
+│               └── xml/
+│
+├── gradle/
+│
+├── screenshots/
+│   │
+│   ├── output/
+│   │   └── main-output.png
+│   │
+│   └── test-cases/
+│       ├── test-case-1.png
+│       ├── test-case-2.png
+│       └── test-case-3.png
+│
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradlew
+├── gradlew.bat
+└── README.md
+```
+
+---
+
+# 15. Important Files
+
+| File                    | Purpose                                            |
+| ----------------------- | -------------------------------------------------- |
+| `MainActivity.kt`       | Handles Name/USN input and starts SecondActivity   |
+| `SecondActivity.kt`     | Displays student details and triggers notification |
+| `WelcomeActivity.kt`    | Displays the aesthetic welcome screen              |
+| `NotificationHelper.kt` | Creates notification channel and notification      |
+| `activity_main.xml`     | UI for MainActivity                                |
+| `activity_second.xml`   | UI for SecondActivity                              |
+| `activity_welcome.xml`  | UI for WelcomeActivity                             |
+| `AndroidManifest.xml`   | Declares Activities and notification permission    |
+| `build.gradle.kts`      | Project/app build configuration                    |
+
+---
+
+### Screenshot
+
