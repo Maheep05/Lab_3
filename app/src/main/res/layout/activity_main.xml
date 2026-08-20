@@ -23,6 +23,14 @@
         android:layout_height="wrap_content"
         android:hint="Enter your name"
         android:inputType="text"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/usnInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter your USN"
+        android:inputType="text"
         android:layout_marginBottom="20dp"/>
 
     <Button
