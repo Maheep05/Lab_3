@@ -431,7 +431,10 @@ The final application successfully links the two Activities.
 
 ### Main Output
 
-![Application Output](screenshots/output/main-output.png)
+<img width="1470" height="879" alt="Screenshot 2026-08-20 at 10 47 34 AM" src="https://github.com/user-attachments/assets/65ba7603-2083-4a0b-bfd2-b3e06b782ad7" /><img width="1470" height="879" alt="Screenshot 2026-08-20 at 10 47 43 AM" src="https://github.com/user-attachments/assets/3bff3b7b-3f91-4757-9a9f-5b7e19406d34" />
+<img width="1470" height="879" alt="Screenshot 2026-08-20 at 10 47 40 AM" src="https://github.com/user-attachments/assets/031d3256-02a3-47ec-a963-702c6a8038cd" />
+<img width="1470" height="879" alt="Screenshot 2026-08-20 at 10 47 37 AM" src="https://github.com/user-attachments/assets/411ec11d-aadc-45e3-8850-612852fb4edf" />
+
 
 ---
 
@@ -470,7 +473,6 @@ Launch:
 ~/Library/Android/sdk/platform-tools/adb shell monkey -p com.example.intentdemo 1
 ```
 
----
 
 # 15. Result
 
@@ -486,22 +488,3 @@ The application successfully:
 * Handles empty input.
 * Navigates back to the first Activity.
 
----
-
-# 16. Conclusion
-
-The experiment successfully demonstrates the concept of **Android Activities and Explicit Intents**. Intent Extras were used to transfer student information from one Activity to another, demonstrating communication and navigation between Activities in an Android application.
-
----
-
-# 17. GitHub Submission
-
-This repository contains:
-
-* Complete Android source code
-* Comprehensive experiment documentation
-* Project folder structure
-* Application output screenshot
-* Three test cases
-* Screenshot for each test case
-* Test case containing student's Name and USN
