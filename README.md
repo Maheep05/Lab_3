@@ -5,13 +5,12 @@
 | Field      | Details                 |
 | ---------- | ----------------------- |
 | Name       | **Maheep Singh Saluja** |
-| USN        | **YOUR_USN**            |
+| USN        | **25MCAR0105**            |
 | Experiment | 4                       |
 | Technology | Android Development     |
 | Language   | Kotlin                  |
 | UI         | XML                     |
 
-> Replace `YOUR_USN` with your actual USN before submitting the repository.
 
 ---
 
@@ -51,8 +50,8 @@ A simple student-information scenario is used to demonstrate Activity linking.
 The user enters their:
 
 ```text
-Name
-USN
+Maheep Saluja
+25MCAR0105
 ```
 
 The application transfers this information from `MainActivity` to `SecondActivity` using an Explicit Intent.
@@ -63,7 +62,7 @@ For example:
 MainActivity
 
 Name: Maheep Singh Saluja
-USN: YOUR_USN
+USN: 25MCAR0105
 
         ↓
       Intent
@@ -74,7 +73,7 @@ SecondActivity
 Welcome!
 
 Name: Maheep Singh Saluja
-USN: YOUR_USN
+USN: 25MCAR0105
 ```
 
 ---
@@ -355,7 +354,7 @@ If either field is empty, the second Activity is not opened.
 
 ```text
 Name: Maheep
-USN: YOUR_USN
+USN: 25MCAR0105
 ```
 
 ### Action
@@ -407,7 +406,7 @@ The second Activity should not open.
 
 ```text
 Name: Maheep Singh Saluja
-USN: YOUR_USN
+USN: 25MCAR0105
 ```
 
 ### Action
